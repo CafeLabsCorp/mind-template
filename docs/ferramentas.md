@@ -51,6 +51,16 @@ Tudo que é novo aqui nasce portável pros três sistemas; um comando que só ex
 - **Pra que serve:** pesquisa, ler documentação, conferir um servidor local ou staging.
 - **Instalar:** já vem no Claude Desktop; não existe no CLI puro.
 
+### Claude Code: app Desktop × terminal (CLI)
+
+O motor é o mesmo, mas **as ferramentas que cada um recebe são diferentes**.
+
+- **App Claude Desktop:** o próprio app injeta ferramentas extras: navegador embutido, `computer-use` (controla janelas e desktop), terminal do painel, gestão de sessões e artifacts. O `computer-use` não controla o próprio app Claude.
+- **Terminal (CLI puro, inclusive terminal embutido em outro programa):** só tem o que está no `~/.claude.json` (por padrão o `chrome-devtools`). Não tem navegador embutido nem `computer-use`. Não prometer `computer-use` no CLI sem conferir na documentação.
+- **Quando usar:** desktop e janelas, no app; arquivos e código, no terminal; navegador nos dois, `chrome-devtools`.
+- **O Google bloqueia navegador automatizado** (página anti-robô, erro 429). Não é falha da ferramenta: não contornar, trocar de buscador (Bing) ou pedir a página à pessoa.
+- **`claude` no Windows:** o Claude Code que vem dentro do app Desktop **não cria o comando `claude`**. Pra usar no terminal, instalar o CLI: `irm https://claude.ai/install.ps1 | iex` (vai pra `~\.local\bin`; adicionar ao PATH do usuário). Apps abertos pelo menu Iniciar herdam o PATH do Explorer, então depois de mexer no PATH reiniciar o Explorer (ou sair e entrar) e abrir o app de novo.
+
 ### Google Drive via rclone (opcional)
 
 - **Pra que serve:** espelhar arquivos pesados que o git não leva (`python scripts/mind.py drive push|pull`, sempre `rclone copy`, nunca `sync`).

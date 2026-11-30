@@ -56,8 +56,31 @@ def check_symlink():
                 "em outros projetos.")
 
 
+def check_adocao():
+    """Avisa quando o engine (VERSION) é mais novo que a versão já adotada neste vault (docs/ADOCAO.md)."""
+    vf, af = ROOT / "VERSION", ROOT / "docs" / "ADOCAO.md"
+    if not vf.is_file() or not af.is_file():
+        return None  # sem ADOCAO.md = a pessoa desligou a atualização guiada
+    m = re.search(r"\*\*Versão aplicada:\*\*\s*(\d+)", read_text(af))
+    engine = int(re.sub(r"\D", "", read_text(vf)) or 0)
+    applied = int(m.group(1)) if m else 0
+    if engine <= applied:
+        return None
+    return (f"O engine do Mind está na v{engine} e este vault adotou até a v{applied} (docs/ADOCAO.md). "
+            "Pergunte ao usuário logo no início desta conversa se quer rodar a adoção das novidades agora. "
+            "Se ele aceitar: leia em CHANGELOG.md os blocos \"Adoção\" das versões depois da "
+            f"v{applied}; pra cada novidade, procure no vault dele algo equivalente (o bloco diz como "
+            "reconhecer), mostre lado a lado \"você já tem X; a novidade é Y\" e pergunte por número: "
+            "1. adotar o padrão, 2. mesclar o dele com o novo, 3. manter o dele, 4. pular por agora. "
+            "Aplique só o que ele confirmar, nunca apague nem reescreva conteúdo dele sem o sim, e "
+            "trabalhe em lote. No fim, grave em docs/ADOCAO.md a nova versão aplicada e uma linha por "
+            "novidade (adotada, mesclada, mantida ou pulada). Se o vault é novo e vazio, não há o que "
+            "mesclar: só aplique os esqueletos e registre a versão. Se ele recusar agora, não insista "
+            "nesta sessão (pulados voltam na manutenção).")
+
+
 def session_start() -> int:
-    msgs = [m for m in (check_config(), check_manutencao(), check_symlink()) if m]
+    msgs = [m for m in (check_config(), check_manutencao(), check_symlink(), check_adocao()) if m]
     if msgs:
         print(json.dumps({"hookSpecificOutput": {
             "hookEventName": "SessionStart",

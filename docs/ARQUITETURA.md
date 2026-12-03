@@ -79,6 +79,8 @@ mind/
 
 **`config.md`:** perguntas de configuração inicial de funcionamento (idioma de conversa, como chamar o usuário, fuso horário, tom das respostas, papel/profissão), cada uma com resposta `(ainda não respondido)` até você preencher. Um hook `SessionStart` em `.claude/settings.json` faz `grep` por esse marcador e injeta um lembrete no contexto pra Claude perguntar assim que detectar alguma em aberto — garante que você seja perguntado logo na primeira sessão depois de clonar, sem depender do skill `mind` ser acionado por algum outro gatilho primeiro.
 
+**Engine em Python (v4, 2026-11-24):** os scripts do vault são um código só, em Python 3 com só a biblioteca padrão, com uma camada fina por sistema (`platform_.py`) pro que é inerente a cada um (symlink, abrir arquivo, pasta Documentos). Os hooks rodam em exec form (`python` + `${CLAUDE_PROJECT_DIR}/scripts/mind.py`), sem shell, e um `.gitattributes` força LF em texto. Motivo: adaptar por sistema (bash + PowerShell) duplica cada mudança e as versões divergem; o Python está disponível nos três sistemas. Descartados: Node (nem sempre instalado) e binário compilado (build e distribuição demais pra scripts de manutenção). Custo aceito: o Python precisa estar instalado. Os scripts são aceleradores, nunca requisito: sem Python o vault continua sendo markdown + git, que o Claude lê e escreve direto.
+
 ---
 
 ## 5. Frontmatter e convenções de nó
